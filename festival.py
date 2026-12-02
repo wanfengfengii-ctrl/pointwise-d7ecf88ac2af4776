@@ -158,6 +158,8 @@ class JsonHandler(BaseHTTPRequestHandler):
             self.respond(error.status, {'error': error.code})
         except ConnectionError:
             return
+        except (KeyError, TypeError, ValueError):
+            self.respond(400, {'error': 'invalid_request'})
         else:
             self.respond(200, result)
 

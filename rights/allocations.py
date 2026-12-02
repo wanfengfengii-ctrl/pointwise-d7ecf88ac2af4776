@@ -1,11 +1,22 @@
 from festival import Problem
-from rights.eligibility import hall_accepts_grant, rank_eligible_grants
+from rights.eligibility import (
+    hall_accepts_grant,
+    rank_eligible_grants,
+    rank_eligible_grants_for_halls,
+)
 from rights.grants import list_version_grants, load_grant
 
 
 def list_available_grants(db, version, hall):
     occupied = {record['grant'] for record in db.all('commitments')}
     return rank_eligible_grants(list_version_grants(db, version), version, hall, occupied)
+
+
+def list_available_grants_for_halls(db, version, halls):
+    occupied = {record['grant'] for record in db.all('commitments')}
+    return rank_eligible_grants_for_halls(
+        list_version_grants(db, version), version, halls, occupied
+    )
 
 
 def load_commitment(db, grant):

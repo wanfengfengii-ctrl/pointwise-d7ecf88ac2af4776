@@ -9,19 +9,33 @@ from screen.eligibility import (
 )
 from screen.playback import play_order
 from screen.receipts import lookup_order
+from screen.relocation import (
+    lookup_relocation,
+    receive_initial,
+    relocate_in,
+    relocate_out,
+)
 
 
-HALL_TABLES = ('hall_identity', 'eligibilities', 'hall_transfers', 'consumptions', 'plays', 'counters')
+HALL_TABLES = (
+    'hall_identity', 'eligibilities', 'hall_transfers', 'consumptions', 'plays', 'counters',
+    'relocations', 'relocation_requests',
+)
 
 
 def receive_order(db, hall, credential, *, signer):
     body = signer.read(credential)
     if body['hall'] != hall:
         raise Problem('wrong_hall')
+    if body.get('relocate_to') is not None:
+        return receive_initial(db, hall, credential)
     return accept_initial_eligibility(db, hall, credential)
 
 
 def _lookup(db, hall, order):
+    relocation = lookup_relocation(db, hall, order)
+    if relocation is not None:
+        return relocation
     return lookup_order(db, hall, order, state_reader=load_eligibility)
 
 
@@ -40,6 +54,8 @@ def create_hall_server(path, hall, secret, address):
         'lookup': (_lookup, False, {}),
         'transfer': (handle_transfer, True, {'signer': signer}),
         'transfer-status': (read_transfer_outcome, False, {}),
+        'relocate-out': (relocate_out, True, {'signer': signer}),
+        'relocate-in': (relocate_in, True, {'signer': signer}),
     }
 
     def dispatch(action, payload):

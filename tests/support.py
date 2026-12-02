@@ -158,6 +158,17 @@ class Festival:
     def transfer(self, **changes):
         return self.call('transfer', **dict(self.sample['transfer'], **changes))
 
+    def relocate_issue(self, order='A', hall='east', version='river-v1', relocate_to='west'):
+        return self.call('issue', shift=self.sample['shift']['shift'], version=version, hall=hall,
+                         order=order, relocate_to=relocate_to)
+
+    def relocate_out(self, hall, order, credential, to, request):
+        return self.hall(hall, 'relocate-out', order=order, credential=credential, to=to,
+                         request=request)
+
+    def relocate_in(self, hall, order, handoff, request):
+        return self.hall(hall, 'relocate-in', order=order, handoff=handoff, request=request)
+
 
 def assert_problem(case, code, call, *args, **kwargs):
     from festival import Problem

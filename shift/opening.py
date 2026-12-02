@@ -8,6 +8,7 @@ from festival import (
 )
 from issue.orders import issue_order
 from issue.preview import preview_order
+from issue.relocations import reconcile_relocation, relocation_status
 from issue.transfers import load_transfer, request_transfer
 from program.imports import save_draft, seed_demo_draft
 from program.revisions import approve_cut, load_revision
@@ -21,7 +22,7 @@ from shift.venues import list_shift_venues, register_demo_venues, set_shift_venu
 DIRECTORY_TABLES = (
     'venues', 'shifts', 'shift_venues', 'shift_served_venues', 'drafts', 'revisions', 'grants',
     'commitments', 'allocation_history', 'orders', 'issue_receipts', 'transfer_requests',
-    'transfer_receipts', 'archives', 'close_receipts', 'handovers',
+    'transfer_receipts', 'archives', 'close_receipts', 'handovers', 'relocations',
 )
 DEFAULT_SAMPLE = Path(__file__).resolve().parents[1] / 'fixtures' / 'two_halls.json'
 
@@ -89,10 +90,12 @@ def create_directory_server(path, peers, secret, sample, address):
         'issue': (issue_order, True, {'signer': signer}),
         'transfer': (request_transfer, None, {'signer': signer, 'contact': contact}),
         'transfer-status': (load_transfer, False, {}),
-        'close': (close_shift, True, {'contact': contact}),
+        'close': (close_shift, True, {'contact': contact, 'signer': signer}),
         'archive': (read_archive, False, {}),
         'handover': (_handover, False, {}),
         'continue': (continue_handover, None, {'signer': signer, 'contact': contact}),
+        'relocation-reconcile': (reconcile_relocation, True, {'signer': signer}),
+        'relocation-status': (relocation_status, False, {}),
     }
 
     def dispatch(action, payload):

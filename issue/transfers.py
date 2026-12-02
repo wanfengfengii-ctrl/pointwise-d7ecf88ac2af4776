@@ -46,8 +46,12 @@ def _reserve(db, signer, params):
 
     target = {key: params[key] for key in ('shift', 'version', 'hall', 'order')}
     validate_issue_request(db, **target)
-    if db.get('orders', target['order']) is not None or target_is_pending(db, target['order']):
+    if (db.get('orders', target['order']) is not None
+            or db.get('relocations', target['order']) is not None
+            or target_is_pending(db, target['order'])):
         raise Problem('target_order_taken')
+    if db.get('relocations', params['from_order']) is not None:
+        raise Problem('relocation_order_taken')
     source = load_order(db, params['from_order'])
     old = source['credential']
     old_body = old['body']
