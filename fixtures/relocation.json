@@ -1,0 +1,11 @@
+{
+  "issue": {"shift": "matinee", "version": "river-v1", "hall": "east", "order": "A", "relocate_to": "west"},
+  "outward": {"hall": "east", "order": "A", "to": "west", "request": "outward"},
+  "take_west": {"hall": "west", "order": "A", "request": "take-west"},
+  "return": {"hall": "west", "order": "A", "to": "east", "request": "return"},
+  "take_east": {"hall": "east", "order": "A", "request": "take-east"},
+  "close": {"shift": "matinee", "request": "folio"},
+  "grant": "G",
+  "source": "community-rights-01",
+  "duration_ms": 1100
+}

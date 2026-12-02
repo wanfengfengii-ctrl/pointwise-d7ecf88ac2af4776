@@ -1,0 +1,9 @@
+{
+  "venues": [{"hall": "east", "name": "甲厅"}, {"hall": "west", "name": "乙厅"}],
+  "shift": {"shift": "matinee", "venues": ["east", "west"]},
+  "draft": {"draft": "river", "asset": "field-reel", "source_ms": 1400, "segments": [[0, 800], [900, 1200]]},
+  "version": "river-v1",
+  "grant": {"grant": "G", "version": "river-v1", "halls": ["east", "west"], "source": "community-rights-01"},
+  "replacement": {"grant": "H", "version": "river-v1", "halls": ["east"], "source": "community-rights-02"},
+  "transfer": {"request": "T1", "from_order": "A", "shift": "matinee", "version": "river-v1", "hall": "west", "order": "B"}
+}
